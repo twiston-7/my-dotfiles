@@ -98,13 +98,26 @@ EOF
     if [ "${#entries[@]}" -eq 0 ]; then
         echo "Warning: no entries found in /boot/loader/entries/*.conf (skipping conversion)."
     else
+        # Detect the real LUKS UUID (rd.luks.name= requires the LUKS UUID, never PARTUUID=)
+        detected_luks_dev="$(sudo blkid -t TYPE=crypto_LUKS -o device | head -n 1 || true)"
+        detected_luks_uuid=""
+        if [ -n "$detected_luks_dev" ]; then
+            detected_luks_uuid="$(sudo blkid -s UUID -o value "$detected_luks_dev" || true)"
+        fi
+
         for entry in "${entries[@]}"; do
             if sudo grep -q 'cryptdevice=' "$entry"; then
                 sudo cp -a "$entry" "${entry}.bak"
                 # Convert cryptdevice=UUID=<uuid>:<name>[:opts] -> rd.luks.name=<uuid>=<name>
                 sudo sed -i -E 's|cryptdevice=UUID=([^:[:space:]]+):([^:[:space:]]+)(:[^[:space:]]*)?|rd.luks.name=\1=\2|g' "$entry"
-                # Convert cryptdevice=PARTUUID=<id>:<name>[:opts] -> rd.luks.name=PARTUUID=<id>=<name>
-                sudo sed -i -E 's|cryptdevice=PARTUUID=([^:[:space:]]+):([^:[:space:]]+)(:[^[:space:]]*)?|rd.luks.name=PARTUUID=\1=\2|g' "$entry"
+                # Convert cryptdevice=PARTUUID=<id>:<name>[:opts] -> rd.luks.name=<LUKS_UUID>=<name>
+                if sudo grep -q 'cryptdevice=PARTUUID=' "$entry"; then
+                    if [ -z "$detected_luks_uuid" ]; then
+                        echo "Error: $entry uses cryptdevice=PARTUUID=..., and LUKS UUID could not be auto-detected." >&2
+                        exit 1
+                    fi
+                    sudo sed -i -E "s|cryptdevice=PARTUUID=[^:[:space:]]+:([^:[:space:]]+)(:[^[:space:]]*)?|rd.luks.name=${detected_luks_uuid}=\1|g" "$entry"
+                fi
                 echo "Updated $entry"
             else
                 echo "No cryptdevice= in $entry (already converted or not needed)"
