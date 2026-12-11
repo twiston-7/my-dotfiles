@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# If already selecting a region, cancel cleanly instead of stacking overlays.
+if pgrep -x slurp >/dev/null 2>&1; then
+    pkill -x slurp || true
+    exit 0
+fi
+
+# Redirect stdin from /dev/null: COSMIC shortcuts leave stdin open, which
+# otherwise causes slurp to block forever waiting for predefined boxes on stdin.
+region="$(slurp -d \
+    -b '#00000066' \
+    -c '#9e9e9eff' \
+    -s '#ffffff18' \
+    -w 2 \
+    -F 'Google Sans Flex' \
+    </dev/null)" || exit 0
+
+[ -n "$region" ] || exit 0
+
+grim -g "$region" - | wl-copy --type image/png
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -a "Screenshot" -t 2000 "Screenshot copied" "Selection saved to clipboard"
+fi

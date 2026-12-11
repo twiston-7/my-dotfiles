@@ -1,0 +1,11 @@
+{
+    (modifiers: [Alt], key: "Tab"): Spawn("cosmic-launcher alt-tab"),
+    (modifiers: [Alt, Shift], key: "Tab"): Spawn("cosmic-launcher shift-alt-tab"),
+    (modifiers: [Super], key: "Tab"): Spawn("cosmic-launcher alt-tab"),
+    (modifiers: [Super, Shift], key: "Tab"): Spawn("cosmic-launcher shift-alt-tab"),
+    (modifiers: [Super, Shift], key: "s"): Spawn("/home/twiston/.local/bin/screenshot-region-clipboard"),
+    (modifiers: [Super], key: "e"): System(HomeFolder),
+    (modifiers: [Super], key: "v"): Spawn("/home/twiston/.local/bin/clipboard-history"),
+    (modifiers: [Ctrl, Shift], key: "Escape"): Spawn("missioncenter"),
+    (modifiers: [Super], key: "t"): Spawn("kitty"),
+}

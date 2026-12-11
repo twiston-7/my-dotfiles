@@ -1,0 +1,8 @@
+# Windows 11 fonts (downloads & extracts Segoe UI, Consolas, Arial, etc.)
+ttf-ms-win11-auto
+
+# Desktop & system AUR packages
+antigravity
+antigravity-cli
+cachyos-ananicy-rules-git
+cosmic-comp-traffic

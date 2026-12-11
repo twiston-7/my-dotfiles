@@ -1,0 +1,11 @@
+# VSCodium language toolchains & debuggers (used with --with-extras)
+clang
+lldb
+rust
+go
+delve
+python
+jdk-openjdk
+kotlin
+gradle
+maven

@@ -1,0 +1,65 @@
+# Core system & performance
+base-devel
+linux-zen
+linux-zen-headers
+ananicy-cpp
+earlyoom
+zram-generator
+pacman-contrib
+reflector
+sbctl
+power-profiles-daemon
+upower
+networkmanager
+openssh
+
+# Desktop environment (COSMIC + Waybar + Conky + SwayNC)
+cosmic-session
+cosmic-greeter
+cosmic-files
+cosmic-terminal
+cosmic-text-editor
+cosmic-wallpapers
+waybar
+conky
+swaync
+fuzzel
+
+# Screenshots & clipboard
+grim
+slurp
+wl-clipboard
+cliphist
+ydotool
+
+# Audio & graphics base
+pipewire
+pipewire-audio
+pipewire-jack
+pipewire-pulse
+wireplumber
+pavucontrol
+libva
+vulkan-icd-loader
+
+# Theming & fonts
+adw-gtk-theme
+papirus-icon-theme
+noto-fonts-cjk
+noto-fonts-emoji
+noto-fonts-extra
+ttf-dejavu
+ttf-jetbrains-mono-nerd
+ttf-roboto-mono-nerd
+gnome-keyring
+
+# Apps & utilities
+kitty
+discord
+keepassxc
+mission-center
+prismlauncher
+syncthing
+fastfetch
+git
+nano

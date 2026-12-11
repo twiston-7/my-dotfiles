@@ -1,0 +1,105 @@
+* {
+  font-family: "Google Sans Flex", "RobotoMono Nerd Font", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: rgba(17, 17, 17, 0.94);
+  color: #e2e2e2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#taskbar,
+#stats-media,
+#clock,
+#status-pill {
+  background-color: #202020;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  margin: 4px 4px;
+  padding: 0 12px;
+}
+
+#taskbar {
+  margin-left: 8px;
+  padding: 0 6px;
+}
+
+#taskbar button {
+  padding: 2px 6px;
+  margin: 2px 2px;
+  border-radius: 8px;
+  background: transparent;
+}
+
+#taskbar button.active {
+  background-color: #363636;
+}
+
+#taskbar button.minimized {
+  opacity: 0.5;
+}
+
+#taskbar button:hover {
+  background-color: #2b2b2b;
+}
+
+#cpu,
+#memory,
+#mpris {
+  padding: 0 8px;
+  color: #dcdcdc;
+}
+
+#mpris {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  margin-left: 4px;
+  padding-left: 10px;
+  color: #f0f0f0;
+}
+
+#clock {
+  color: #f2f2f2;
+  font-weight: 600;
+}
+
+#status-pill {
+  margin-right: 8px;
+  padding: 0 10px;
+}
+
+#battery,
+#custom-notification,
+#pulseaudio,
+#network,
+#custom-bluetooth {
+  padding: 0 8px;
+  font-size: 15px;
+  color: #e2e2e2;
+}
+
+#battery {
+  font-size: 13px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  margin-right: 4px;
+  padding-right: 10px;
+}
+
+#battery.warning {
+  color: #e5c07b;
+}
+
+#battery.critical {
+  color: #e06c75;
+}
+
+tooltip {
+  background-color: #1c1c1c;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  color: #e2e2e2;
+}

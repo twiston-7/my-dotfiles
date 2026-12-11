@@ -1,0 +1,3 @@
+# Optional VSCodium + Helium browser (used with --with-extras)
+vscodium-bin
+helium-browser-bin

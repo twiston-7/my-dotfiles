@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Toggle behavior like Windows Win+V: pressing Super+V while open closes it.
+if pgrep -x fuzzel >/dev/null 2>&1; then
+    pkill -x fuzzel || true
+    exit 0
+fi
+
+# Read clipboard history from cliphist.
+mapfile -t entries < <(cliphist list)
+
+if [ "${#entries[@]}" -eq 0 ]; then
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a "Clipboard" -t 2000 "Clipboard is empty" "Copy text or images to populate history"
+    fi
+    exit 0
+fi
+
+# Strip the leading numeric cliphist ID for a clean display, while keeping
+# full tab-containing lines intact, and use --index to map back accurately.
+idx="$(
+    printf '%s\n' "${entries[@]}" \
+        | sed 's/^[0-9]\+\t//' \
+        | fuzzel --dmenu \
+            --no-icons \
+            --only-match \
+            --index \
+            --prompt='Clipboard  ' \
+            --placeholder='Search clipboard...' \
+            --width=52 \
+            --lines=10
+)" || exit 0
+
+[ -n "$idx" ] || exit 0
+entry="${entries[$idx]:-}"
+[ -n "$entry" ] || exit 0
+
+# Decode back into the Wayland clipboard.
+printf '%s\n' "$entry" | cliphist decode | wl-copy
+
+# Auto-paste into the previously focused window like Windows Win+V using
+# ydotool (kernel uinput Ctrl+V: KEY_LEFTCTRL=29, KEY_V=47).
+if command -v ydotool >/dev/null 2>&1 && [ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/.ydotool_socket" ]; then
+    sleep 0.15
+    ydotool key 29:1 47:1 47:0 29:0 || true
+fi

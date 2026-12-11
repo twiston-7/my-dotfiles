@@ -1,0 +1,10 @@
+# AMD Laptop CPU + NVIDIA RTX 3060 Laptop GPU (Hybrid / Optimus)
+amd-ucode
+linux-headers
+mesa
+vulkan-radeon
+nvidia-open-dkms
+nvidia-utils
+nvidia-settings
+nvidia-prime
+libva-nvidia-driver

@@ -1,0 +1,13 @@
+[Unit]
+Description=Conky Desktop Clock
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/conky -c %h/.config/conky/conky.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

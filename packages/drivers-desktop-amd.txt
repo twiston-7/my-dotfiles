@@ -1,0 +1,4 @@
+# AMD CPU + AMD GPU (Desktop)
+amd-ucode
+mesa
+vulkan-radeon

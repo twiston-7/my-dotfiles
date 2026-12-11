@@ -1,0 +1,137 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 38,
+  "spacing": 8,
+  "reload_style_on_change": true,
+
+  "modules-left": [
+    "wlr/taskbar",
+    "group/stats-media"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "group/status-pill"
+  ],
+
+  "wlr/taskbar": {
+    "all-outputs": true,
+    "format": "{icon}",
+    "icon-size": 18,
+    "tooltip": true,
+    "tooltip-format": "{title}",
+    "on-click": "minimize-raise",
+    "on-click-middle": "close",
+    "ignore-list": [
+      "conky"
+    ]
+  },
+
+  "group/stats-media": {
+    "orientation": "horizontal",
+    "modules": [
+      "cpu",
+      "memory",
+      "mpris"
+    ]
+  },
+
+  "group/status-pill": {
+    "orientation": "horizontal",
+    "modules": [
+      "battery",
+      "custom/notification",
+      "pulseaudio",
+      "network",
+      "custom/bluetooth"
+    ]
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": " {usage}%",
+    "tooltip": true
+  },
+
+  "memory": {
+    "interval": 3,
+    "format": " {percentage}%",
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+  },
+
+  "mpris": {
+    "format": "{status_icon} {title} • {artist}",
+    "format-paused": "{status_icon} {title} • {artist}",
+    "format-stopped": "",
+    "status-icons": {
+      "playing": "⏸",
+      "paused": "▶"
+    },
+    "max-length": 32,
+    "on-click": "playerctl play-pause"
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "{:%H:%M  •  %A, %d/%m}",
+    "tooltip-format": "{:%Y-%m-%d %H:%M:%S}"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{capacity}% {icon}",
+    "format-charging": "{capacity}% 󰂄",
+    "format-plugged": "{capacity}% ",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+  },
+
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂚",
+      "dnd-notification": "󱏧",
+      "dnd-none": "󰂛"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "󰖁",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "tooltip-format": "Volume: {volume}%",
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+
+  "network": {
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}",
+    "on-click": "cosmic-settings network"
+  },
+
+  "custom/bluetooth": {
+    "exec": "if compgen -G '/sys/class/bluetooth/hci*' > /dev/null; then echo '{\"text\": \"󰂯\", \"tooltip\": \"Bluetooth Settings\"}'; fi",
+    "exec-if": "compgen -G '/sys/class/bluetooth/hci*' > /dev/null",
+    "return-type": "json",
+    "interval": 10,
+    "on-click": "cosmic-settings bluetooth"
+  }
+}
