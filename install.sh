@@ -105,6 +105,12 @@ if [ "$CONFIGS_ONLY" -eq 0 ]; then
     fi
     sudo pacman -Syu --needed "${official_pkgs[@]}" "${driver_pkgs[@]}"
 
+    if command -v informant >/dev/null 2>&1; then
+        step "Configuring informant (group membership and initial read state)"
+        sudo usermod -aG informant "$USER"
+        sudo informant read --all || true
+    fi
+
     # 2. Bootstrap yay and install AUR packages (includes ttf-ms-win11-auto Windows 11 fonts)
     if [ "$SKIP_AUR" -eq 0 ]; then
         if ! command -v yay >/dev/null 2>&1; then
